@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Wordle Aid",
+  "version": "1.0.0",
+  "description": "Suggests the best next Wordle guess as placeholder letters on the NYT Wordle board.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nytimes.com/games/wordle/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}
